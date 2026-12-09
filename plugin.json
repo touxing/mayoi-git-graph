@@ -1,0 +1,27 @@
+{
+  "name": "git-graph",
+  "displayName": "Git Graph",
+  "version": "0.1.2",
+  "description": "Explore Git history, compare revisions, and act on commits and refs.",
+  "mayoi": ">=0.23.11",
+  "main": "main.mjs",
+  "activation": ["onStartup", "onCommand:git-graph.open", "onCommand:git-graph.openRepository", "onView:git-graph.native"],
+  "contributes": {
+    "commands": [
+      { "id": "git-graph.open", "title": "Git Graph: Open", "title:zh-Hans": "Git Graph：打开" },
+      { "id": "git-graph.openRepository", "title": "Git Graph: Open Repository", "title:zh-Hans": "Git Graph：打开仓库", "arg": "path" },
+      { "id": "git-graph.openNative", "title": "Git Graph: Open Native View", "title:zh-Hans": "Git Graph：打开原生视图" }
+    ],
+    "menus": {
+      "plugins": [{ "command": "git-graph.open" }],
+      "explorer/context": [{ "command": "git-graph.openRepository" }]
+    },
+    "keybindings": [{ "key": "ctrl+alt+g", "mac": "cmd+alt+g", "command": "git-graph.open" }],
+    "settings": {
+      "statusBar": { "type": "boolean", "default": true, "description": "Show the Git Graph launch control in the status bar" }
+    },
+    "statusItems": [{ "id": "git-graph.status", "align": "left" }],
+    "webviews": [{ "id": "git-graph.panel", "title": "Git Graph", "path": "panel.html" }],
+    "views": [{ "id": "git-graph.native", "title": "Git History", "icon": "branch" }]
+  }
+}
